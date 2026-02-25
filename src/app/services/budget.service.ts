@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export interface Budget {
-  id: number;
+  budgetId: number;
   title: string;
   amountAllocated: number;
   departmentId: number;
@@ -25,7 +25,7 @@ export class BudgetService {
     });
   }
 
-  getAllBudgets(): Observable<Budget[]> {
+  getAllBudgets(): Observable<any> {
     return this.http.get<Budget[]>(this.baseUrl + '/budget', {
       headers: this.getAuthHeaders()
     });
@@ -43,8 +43,8 @@ export class BudgetService {
     });
   }
 
-  deleteBudget(id:number): Observable<any>  {
-    return this.http.patch(this.baseUrl + '/budget/delete/' + id, {}, {
+  deleteBudget(budgetId:number): Observable<any>  {
+    return this.http.patch(this.baseUrl + '/budget/delete/' + budgetId, {}, {
       headers: this.getAuthHeaders()
     });
   }

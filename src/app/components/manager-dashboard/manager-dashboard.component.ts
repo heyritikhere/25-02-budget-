@@ -78,13 +78,18 @@ export class ManagerDashboardComponent implements OnInit {
 
   setSection(name:string){
     this.section = name;
+    if(name === 'view-budgets')
+      {
+        this.loadBudgets();
+    }
   }
 
   loadBudgets(){
     this.isLoadingBudgets = true;
     this.budgetService.getAllBudgets().subscribe({
       next: (res) => {
-        this.budgets = res;
+        console.log("DATA:",res);
+        this.budgets = res.data;
         this.isLoadingBudgets = false;
       },
       error: () => {
@@ -151,7 +156,7 @@ export class ManagerDashboardComponent implements OnInit {
 
     const payload = this.editBudgetForm.value;
 
-    this.budgetService.updateBudget(this.selectedBudget.id, payload).subscribe({
+    this.budgetService.updateBudget(this.selectedBudget.budgetId, payload).subscribe({
       next: () => {
         this.pushNotification('Budget updated successfully.', 'budget');
         this.loadBudgets();
@@ -163,11 +168,11 @@ export class ManagerDashboardComponent implements OnInit {
     });
   }
 
-  deleteBudget(id:number){
+  deleteBudget(budgetId:number){
     if (!confirm('Are you sure you want to delete this budget?')) {
       return;
     }
-    this.budgetService.deleteBudget(id).subscribe(()=>{
+    this.budgetService.deleteBudget(budgetId).subscribe(()=>{
       this.pushNotification('Budget deleted.', 'budget');
       this.loadBudgets();
     });

@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { Router } from '@angular/router';
 import { Expense, ExpenseService } from '../../services/expense.service';
 import { AuthService } from '../../services/auth.service';
+import { BudgetService } from '../../services/budget.service';
 
 interface NotificationItem {
   message: string;
@@ -24,6 +25,8 @@ export class EmployeeDashboardComponent implements OnInit {
 
   expenses: Expense[] = [];
   notifications: NotificationItem[] = [];
+  budgets:any[] =[];
+  //managers: any[]=[];
 
   expenseForm!: FormGroup;
   editExpenseForm!: FormGroup;
@@ -33,6 +36,7 @@ export class EmployeeDashboardComponent implements OnInit {
 
   constructor(
     private expenseService: ExpenseService,
+    private budgetService:BudgetService,
     private authService: AuthService,
     private router: Router,
     private fb: FormBuilder
@@ -41,6 +45,8 @@ export class EmployeeDashboardComponent implements OnInit {
   ngOnInit(): void {
     this.buildForms();
     this.loadExpenses();
+    this.loadBudgets();
+    //cd..this.loadManagers();
   }
 
   buildForms() {
@@ -157,6 +163,20 @@ export class EmployeeDashboardComponent implements OnInit {
         createdAt: new Date()
       }));
   }
+
+   loadBudgets(){
+    
+    this.budgetService.getAllBudgets().subscribe
+       ((res:any) => {
+        console.log("Full Response",res);
+        this.budgets = res.data;
+        console.log("Budget Array:",this.budgets);
+       
+      });
+      
+  }
+
+  
 
   logout() {
     this.authService.logout();

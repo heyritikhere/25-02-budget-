@@ -54,11 +54,18 @@
           </div>
 
           <div class="form-group">
-            <label>Budget ID</label>
+            <!-- <label>Budget ID</label>
             <input type="number" formControlName="budgetId" placeholder="Linked budget ID" />
             <div class="error" *ngIf="f['budgetId'].invalid && (f['budgetId'].touched || f['budgetId'].dirty)">
               Budget ID is required.
-            </div>
+            </div> -->
+          <select formControlName="budgetId" >
+            
+          <!-- <option value="">Select Budget</option> -->
+          <option *ngFor="let b of budgets"[value]="b.budgetId">
+            {{b.title}}
+          </option>
+        </select>
           </div>
 
           <div class="form-group full-width">
@@ -162,10 +169,14 @@
           <input type="number" formControlName="amount" />
         </div>
 
-        <div class="form-group">
-          <label>Budget ID</label>
-          <input type="number" formControlName="budgetId" />
-        </div>
+       
+
+        <select formControlName="budgetId">
+          <option value="">Select Budget</option>
+          <option *ngFor="let b of budgets"[value]="b.budgetId">
+            {{b.title}}
+          </option>
+        </select>
 
         <div class="form-group full-width">
           <label>Description</label>
